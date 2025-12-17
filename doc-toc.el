@@ -25,10 +25,10 @@
 ;;; Commentary:
 
 ;; doc-toc.el is a package for creating and adding Tables of Contents to pdf
-;; and djvu documents. It includes features for extracting the Table of Contents
+;; and djvu documents.  It includes features for extracting the Table of Contents
 ;; from the textlayer of a document or via OCR if that last option is necessary
-;; (or prefered). For 'software generated' PDFs it provides the option to use
-;; pdf.tocgen (see URL `https://krasjet.com/voice/pdf.tocgen/'). Additionally,
+;; (or prefered).  For 'software generated' PDFs it provides the option to use
+;; pdf.tocgen (see URL `https://krasjet.com/voice/pdf.tocgen/').  Additionally,
 ;; this package implements various features for assisting in tidying up the
 ;; extracted Table of Contents, adjusting the pagenumbers and finally parsing
 ;; the Table of Contents into syntax that is understood by the `pdfoutline' and
@@ -36,7 +36,7 @@
 ;; djvu-files respectively.
 
 ;; Requirements: To use the pdf.tocgen functionality that software has to be
-;; installed (see URL `https://krasjet.com/voice/pdf.tocgen/'). For the
+;; installed (see URL `https://krasjet.com/voice/pdf.tocgen/').  For the
 ;; remaining functions the package requires the `pdftotext' (part of
 ;; poppler-utils), `pdfoutline' (part of fntsample) and `djvused' (part of
 ;; http://djvu.sourceforge.net/) command line utilities to be available.
@@ -46,10 +46,11 @@
 ;; Usage:
 
 
-;; In each step below, check out available shortcuts using C-h m. Additionally
-;; you can find available functions by typing the M-x mode-name (e.g. M-x
-;; doc-toc-cleanup), or with two dashes in the mode name (e.g. M-x doc-toc--cleanup). Of
-;; course if you use packages like Ivy or Helm you just use the fuzzy search
+;; In each step below, check out available shortcuts using C-h
+;; m. Additionally you can find available functions by typing the M-x
+;; mode-name (e.g. M-x doc-toc-cleanup), or with two dashes in the
+;; mode name (e.g. M-x doc-toc--cleanup).  Of course if you use
+;; packages like Ivy or Helm you just use the fuzzy search
 ;; functionality.
 
 ;; Extraction and adding contents to a document is done in 4 steps:
@@ -62,17 +63,17 @@
 ;; that require much cleanup work) or with headlines well fitted for automatic
 ;; extraction (you will have to decide for yourself by trying it) consider to
 ;; use the pdf.tocgen (URL `https://krasjet.com/voice/pdf.tocgen/')
-;; functionality described below. Otherwise, start with opening some pdf or djvu
-;; file in Emacs (pdf-tools and djvu package recommended). Find the pagenumbers
-;; for the TOC. Then type M-x `doc-toc-extract-pages', or M-x
+;; functionality described below.  Otherwise, start with opening some pdf or djvu
+;; file in Emacs (pdf-tools and djvu package recommended).  Find the pagenumbers
+;; for the TOC.  Then type M-x `doc-toc-extract-pages', or M-x
 ;; `doc-toc-extract-pages-ocr' if doc has no text layer or text layer is bad, and
 ;; answer the subsequent prompts by entering the pagenumbers for the first and
-;; the last page each followed by RET. For PDF extraction with OCR, currently it
+;; the last page each followed by RET.  For PDF extraction with OCR, currently it
 ;; is required to view all contents pages once before extraction (doc-toc uses
-;; the cached file data). Also the languages used for tesseract OCR can be
-;; customized via the `doc-toc-ocr-languages' variable. A buffer with the, somewhat
-;; cleaned up, extracted text will open in TOC-cleanup mode. Prefix command with
-;; the universal argument (C-u) to omit clean and get the raw text. If the
+;; the cached file data).  Also the languages used for tesseract OCR can be
+;; customized via the `doc-toc-ocr-languages' variable.  A buffer with the, somewhat
+;; cleaned up, extracted text will open in TOC-cleanup mode.  Prefix command with
+;; the universal argument (C-u) to omit clean and get the raw text.  If the
 ;; extracted text is of too low quality you either can hack/extend the
 ;; `doc-toc-extract-pages-ocr' definition, or alternatively you can try to extract
 ;; the text with the python document-contents-extractor script (see URL
@@ -84,23 +85,23 @@
 ;; useful.
 
 ;; For TOC's that are formatted as two columns per page, prepend the
-;; `doc-toc-extract-pages-ocr' command with two universal arguments. Then after you
+;; `doc-toc-extract-pages-ocr' command with two universal arguments.  Then after you
 ;; are asked for the start and finish pagenumbers, a third question asks you to
-;; set the tesseract psm code. For the double column layout it is best (as far
+;; set the tesseract psm code.  For the double column layout it is best (as far
 ;; as I know) to use psm code '1'.
 
 ;; Software-generated PDF's with pdf.tocgen
 ;; For 'software-generated' (i.e. PDF's not created from scans) PDF-files it is
-;; sometimes easier to use `doc-toc-extract-with-pdf-tocgen'. To use this function
+;; sometimes easier to use `doc-toc-extract-with-pdf-tocgen'.  To use this function
 ;; you first have to provide the font properties for the different headline
-;; levels. For that select the word in a headline of a certain level and then
-;; type M-x `doc-toc-gen-set-level'. This function will ask which level you are
+;; levels.  For that select the word in a headline of a certain level and then
+;; type M-x `doc-toc-gen-set-level'.  This function will ask which level you are
 ;; setting, the highest level should be level 1. After you have set the various
 ;; levels (1,2, etc.) then it is time to run M-x `doc-toc-extract-with-pdf-tocgen'.
 ;; If a TOC is extracted succesfully, then in the pdftocgen-mode buffer simply
-;; press C-c C-c to add the contents to the PDF. The contents will be added to a
+;; press C-c C-c to add the contents to the PDF.  The contents will be added to a
 ;; copy of the original PDF with the filename output.pdf and this copy will be
-;; opened in a new buffer. If the pdf-tocgen option does not work well then
+;; opened in a new buffer.  If the pdf-tocgen option does not work well then
 ;; continue with the steps below.
 
 ;; If you merely want to extract text without further processing then you can
@@ -114,8 +115,8 @@
 ;; (If the initial TOC looks bad/unusable then try to use then universal
 ;; argument C-u before extraction in the previous step and/or try the ocr option
 ;; with or without the universal argument)
-;; There can be any number of spaces between TITLE and PAGE. The correct
-;; pagenumbers can be edited in the next step. A document outline supports
+;; There can be any number of spaces between TITLE and PAGE.  The correct
+;; pagenumbers can be edited in the next step.  A document outline supports
 ;; different levels and levels are automatically assigned in order of increasing
 ;; number of preceding spaces, i.e. the lines with the least amount of preceding
 ;; spaces are assigned level 0 etc., and lines with equal number of spaces get
@@ -127,13 +128,13 @@
 ;; Section 1.1     4
 ;; Chapter 2      5
 
-;; There are some handy functions to assist in the cleanup. C-c C-j jumps
+;; There are some handy functions to assist in the cleanup.  C-c C-j jumps
 ;; automatically to the next line not ending with a number and joins it with the
-;; next line. If the indentation structure of the different lines does not
+;; next line.  If the indentation structure of the different lines does not
 ;; correspond with the levels, then the levels can be set automatically from the
 ;; number of separatorss in the indices with M-x doc-toc-cleanup-set-level-by-index.
 ;; The default separators is a . but a different separators can be entered by
-;; preceding the function invocation with the universal argument (C-u). Some
+;; preceding the function invocation with the universal argument (C-u).  Some
 ;; documents contain a structure like
 
 ;; 1 Chapter 1    1
@@ -145,14 +146,14 @@
 ;; Type C-c C-c when finished
 
 ;; 3. TOC-tabular (adjust pagenumbers): This mode provides the functionality for
-;; easy adjustment of pagenmumbers. The buffer can be navigated with the arrow
-;; up/down keys. The left and right arrow keys will shift down/up all the page
+;; easy adjustment of pagenmumbers.  The buffer can be navigated with the arrow
+;; up/down keys.  The left and right arrow keys will shift down/up all the page
 ;; numbers from the current line and below (combine with SHIFT for setting
 ;; individual pagenumbers).
 
 ;; The TAB key jumps to the pagenumber of the current line, while C-right/C-left
 ;; will shift all remaining page numbers up/down while jumping/scrolling to the
-;; line its page in the document window. to the S-up/S-donw in the tablist
+;; line its page in the document window.  S-up/S-down in the tablist
 ;; window will just scroll page up/down in the document window and, only for
 ;; pdf, C-up/C-down will scroll smoothly in that window.
 
@@ -160,17 +161,17 @@
 
 ;; 4. TOC-mode (add outline to document): The text of this buffer should have
 ;; the right structure for adding the contents to (for pdf’s a copy of) the
-;; original document. Final adjusments can be done but should not be necessary.
+;; original document.  Final adjusments can be done but should not be necessary.
 ;; Type C-c C-c for adding the contents to the document.
 
-;; By default, the TOC is simply added to the original file. ONLY FOR PDF’s, if
+;; By default, the TOC is simply added to the original file.  ONLY FOR PDF’s, if
 ;; the (customizable) variable doc-toc-replace-original-file is nil, then the TOC is
 ;; added to a copy of the original pdf file with the path as defined by the
-;; variable doc-toc-destination-file-name. Either a relative path to the original
+;; variable doc-toc-destination-file-name.  Either a relative path to the original
 ;; file directory or an absolute path can be given.
 
 ;; Sometimes the `pdfoutline/djvused' application is not able to add the TOC to
-;; the document. In that case you can either debug the problem by copying the
+;; the document.  In that case you can either debug the problem by copying the
 ;; used terminal command from the `*messages*' buffer and run it manually in the
 ;; document's folder, or you can delete the outline source buffer and run
 ;; `doc-toc--tablist-to-handyoutliner' from the tablist buffer to get an outline
@@ -216,6 +217,7 @@
 (defvar pdf-filename)
 
 (declare-function pdf-cache-get-image "pdf-cache")
+(declare-function pdf-view-current-page "pdf-macs")
 (declare-function pdf-view-active-region-text "pdf-view")
 (declare-function pdf-view-goto-page "pdf-view")
 (declare-function pdf-view-next-page "pdf-view")
@@ -229,39 +231,47 @@
 (declare-function djvu-scroll-down-or-previous-page "djvu")
 (declare-function evil-scroll-page-down "evil-commands")
 (declare-function evil-scroll-page-up "evil-commands")
+(declare-function image-property "image")
+(declare-function url-filename "url-parse")
+
 
 ;;;; Customize definitions
-(defgroup toc nil
-  "Setting for the doc-toc package"
+(defgroup doc-toc nil
+  "Setting for the doc-toc package."
   :group 'data)
 
 (defcustom doc-toc-replace-original-file t
   "For PDF include TOC and replace old PDF file.
 For DJVU the old DJVU file is replaced by default"
-  :type 'boolean)
+  :type 'boolean
+  :group 'doc-toc)
 
 (defcustom doc-toc-destination-file-name "pdfwithtoc.pdf"
   "Filename for new PDF if `doc-toc-replace-original-file' is nil."
-  :type 'file)
+  :type 'file
+  :group 'doc-toc)
 
 (defcustom doc-toc-ocr-languages nil
   "Languages used for extraction with ocr.
 Should be one or multiple language codes as recognized
-by tesseract -l flag, e.g. eng or eng+nld. Use
+by tesseract -l flag, e.g. eng or eng+nld.  Use
 \\[execute-extended-command] `doc-toc-list-languages' to list the
 available languages."
-  :type 'string)
+  :type 'string
+  :group 'doc-toc)
 
 (defcustom doc-toc-handyoutliner-path nil
   "Path to handyoutliner executable.
-String (i.e. surround with double quotes). See
+String (i.e. surround with double quotes).  See
 URL`http://handyoutlinerfo.sourceforge.net/'."
-  :type 'file)
+  :type 'file
+  :group 'doc-toc)
 
 (defcustom doc-toc-file-browser-command nil
   "Command to open file browser.
 String (i.e. surround with double quotes)."
-  :type 'file)
+  :type 'file
+  :group 'doc-toc)
 
 (defvar doc-toc--ddjvu-program (executable-find "ddjvu"))
 (defvar doc-toc--djvused-program (executable-find "djvused"))
@@ -293,10 +303,10 @@ separate strings rather than a single space-separated, escaped string."
 (defun doc-toc-gen-set-level (level)
   "Define the text properties of the heading level.
 In a pdf-view buffer select a single word in the headline of a
-certain level. Then run `doc-toc-gen-set-level' to write the text
+certain level.  Then run `doc-toc-gen-set-level' to write the text
 properties to the recipe.toml file that is created in the
-document's directory. You will be prompted to enter the LEVEL
-number. The highest level should have number 1, the next level
+document's directory.  You will be prompted to enter the LEVEL
+number.  The highest level should have number 1, the next level
 number 2 etc."
   (interactive "nWhich level you are setting (number): ")
   (let* ((page (pdf-view-current-page))
@@ -327,9 +337,9 @@ number 2 etc."
 
 (defun doc-toc-extract-with-pdf-tocgen ()
   "Extract Table of Contents with `pdf-tocgen'.
-Inserts the extracted TOC to a newly created buffer. This
+Inserts the extracted TOC to a newly created buffer.  This
 function requires `pdf.tocgen' to be installed (see URL
-`https://krasjet.com/voice/pdf.tocgen/'). The function can only
+`https://krasjet.com/voice/pdf.tocgen/').  The function can only
 be used after the headline text properties have been defined with
 the function `doc-toc-gen-set-level'"
   (interactive)
@@ -349,7 +359,7 @@ the function `doc-toc-gen-set-level'"
 (defun doc-toc--pdftocgen-add-to-pdf ()
   "Add content extracted with `pdf.tocgen' to copy of original PDF.
 The newly created PDF that includes the TOC is written to a file
-named output.pdf and opened in a new buffer. Don't forget to
+named output.pdf and opened in a new buffer.  Don't forget to
 rename this new file."
   (interactive)
   (let* ((output-buf (get-buffer-create "*pdftocio-output*")))
@@ -372,7 +382,7 @@ rename this new file."
 
 (define-derived-mode doc-toc-pdftocgen-mode
   fundamental-mode "TOC-cleanup"
-  "Major mode for cleaning up Table Of Contents
+  "Major mode for cleaning up Table Of Contents.
 \\{doc-toc-pdftocgen-mode-map}")
 
 ;;;; doc-toc-extract and cleanup
@@ -401,8 +411,9 @@ Like `doc-toc--cleanup-dots' but more suited for use after OCR"
   (flush-lines "contents"))
 
 (defun doc-toc--cleanup-lines-roman-string ()
-  "Delete all lines that contain only linefeeds and/or blanks
- and/or roman numerals."
+  "Delete all lines only containing numbers.
+This includes lines that contain only linefeeds and/or blanks and/or
+roman numerals."
   (interactive)
   (goto-char (point-min))
   (while (not (eobp))
@@ -432,8 +443,7 @@ Prefix with numeric ARG prefix to apply to the next ARG lines."
       (forward-line))))
 
 (defun doc-toc--join-next-unnumbered-lines ()
-  "Search from point for first occurence of line not ending with
-Western Arabic numerals."
+  "Search from point for first line not ending with Western Arabic numerals."
   (interactive)
   (re-search-forward "[^0-9]\\s-*$" nil t)
   (join-line 1))
@@ -444,8 +454,7 @@ Western Arabic numerals."
   (re-search-forward "^[0-9\\.]*\\. " nil t))
 
 (defun doc-toc--cleanup (contents-page &optional arg)
-  "Cleanup extracted Table Of Contents by running a series of
- cleanup functions.
+  "Cleanup extracted Table Of Contents by running a series of cleanup functions.
 
 It executes the following steps:
 
@@ -468,7 +477,7 @@ When ARG is non-nil it skips the last three steps"
   (doc-toc-cleanup-blank-lines))
 
 (defun doc-toc--get-section-inidices (separators)
-  "Determine index part of current line. Counting the number of SEPARATORS."
+  "Determine index part of current line, counting the number of SEPARATORS."
   (let* ((string (thing-at-point 'line t))
          (sep (cond (separators)
                     ("\\."))))
@@ -485,7 +494,7 @@ When ARG is non-nil it skips the last three steps"
 
 (defun doc-toc-cleanup-set-level-by-index (&optional arg)
   "Automatic set indentation by number of separatorss in index.
-By default uses dots as separators. Prepend with universal
+By default uses dots as separators.  Prepend with universal
 ARG (\\[universal-argument]) to enter different separators."
   (interactive "P")
   (let ((separators (if arg
@@ -533,7 +542,7 @@ ARG (\\[universal-argument]) to enter different separators."
 ;;;###autoload
 (defun doc-toc-extract-pages (arg)
   "Extract text from text layer of current document and cleanup.
-Extract from STARTPAGE to ENDPAGE. Use with the universal
+Extract from STARTPAGE to ENDPAGE.  Use with the universal
 ARG (\\[universal-argument]) omits cleanup to get the unprocessed
 text."
   (interactive "P")
@@ -560,7 +569,7 @@ For use in `doc-toc-ocr-languages'."
 ;;;###autoload
 (defun doc-toc-extract-pages-ocr (arg)
   "Extract via OCR text of current document and cleanup.
-Extract from STARTPAGE to ENDPAGE. Use with the universal
+Extract from STARTPAGE to ENDPAGE.  Use with the universal
 ARG (\\[universal-argument]) omits cleanup to get the
 unprocessed text."
   (interactive "p")
@@ -702,7 +711,7 @@ adjustment."
 
 (define-derived-mode doc-toc-cleanup-mode
   fundamental-mode "TOC-cleanup"
-  "Major mode for cleaning up Table Of Contents
+  "Major mode for cleaning up Table Of Contents.
 \\{doc-toc-cleanup-mode-map}")
 
 ;;; toc tablist
